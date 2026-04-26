@@ -1,0 +1,89 @@
+
+<style>
+  #stage {
+    background: #000;
+    border-radius: 10px;
+    padding: 2.2rem 1.8rem 2.2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    min-height: 280px;
+  }
+  #wstack { display: flex; flex-direction: column; gap: 5px; }
+  .w {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: clamp(36px, 6vw, 54px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -1px;
+    line-height: 1.18;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-55px);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22,1,0.36,1);
+  }
+  #brace { opacity: 0; transition: opacity 0.8s ease; flex-shrink: 0; }
+  #eq {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: clamp(40px, 6vw, 58px);
+    font-weight: 900;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  #zooland {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: clamp(40px, 6vw, 58px);
+    font-weight: 900;
+    color: #fff;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(55px);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22,1,0.36,1);
+  }
+  .show { opacity: 1 !important; transform: none !important; }
+  #btn { margin-top: 1.2rem; display: block; }
+</style>
+
+<div id="stage">
+  <div id="wstack">
+    <span class="w" id="w0">Korrupció</span>
+    <span class="w" id="w1">Hatalom</span>
+    <span class="w" id="w2">Hallgatás</span>
+    <span class="w" id="w3">Félelem</span>
+  </div>
+  <svg id="brace" width="22" height="256" viewBox="0 0 22 256" fill="none">
+    <path d="M4,2 Q17,2 17,17 L17,107 Q17,128 21,128 Q17,128 17,149 L17,239 Q17,254 4,254"
+          stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div id="eq">=</div>
+  <div id="zooland">Zooland</div>
+</div>
+<button id="btn">↺ újra</button>
+
+<script>
+const steps = [
+  { id:'w0',      delay:400  },
+  { id:'w1',      delay:1000 },
+  { id:'w2',      delay:1600 },
+  { id:'w3',      delay:2200 },
+  { id:'brace',   delay:3100 },
+  { id:'eq',      delay:3800 },
+  { id:'zooland', delay:4600 },
+];
+
+let timers = [];
+function run() {
+  timers.forEach(clearTimeout); timers = [];
+  steps.forEach(s => document.getElementById(s.id).classList.remove('show'));
+  steps.forEach(s => {
+    const t = setTimeout(() => document.getElementById(s.id).classList.add('show'), s.delay);
+    timers.push(t);
+  });
+}
+document.getElementById('btn').addEventListener('click', run);
+run();
+</script>
